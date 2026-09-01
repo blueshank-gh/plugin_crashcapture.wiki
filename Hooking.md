@@ -1,5 +1,3 @@
-# Hooking
-
 `cc_hooking` is a minimal, dependency-free, cross-platform inline hook library (x86 + x64), used internally for the engine detours (see [Patcher](patcher)).
 
 - x86: 5-byte `jmp rel32`
