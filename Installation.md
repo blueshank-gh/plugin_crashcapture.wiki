@@ -1,4 +1,4 @@
-Crash capture ships as four binaries, one per side and architecture. Grab the one that matches your platform from the [releases](https://github.com/blueshank-gh/plugin_crashcapture/releases), or build it yourself (see [Building](building)).
+Crash capture ships as four binaries, one per side and architecture. Grab the one that matches your platform from the [releases](https://github.com/blueshank-gh/plugin_crashcapture/releases), or build it yourself (see [Building](Building)).
 
 | File | Side | Architecture |
 |---|---|---|
@@ -35,9 +35,9 @@ The client binary can also be loaded as a binary module from Lua.
 
 All methods are fine to use, and the plugin behaves the same once it is up.\
 One difference worth knowing: as a binary module the `crashcapture` Lua table is installed synchronously with `require`, in plugin or sideload mode it appears a little later.\
-See [Lua API](lua-api#knowing-when-its-ready) for how to wait for it properly.
+See [Lua API](Lua-API#knowing-when-its-ready) for how to wait for it properly.
 
 ## Next steps
 
-- [Configuration](configuration) - tune the behavior, or leave the defaults.
-- [Reading Reports](reading-reports) - where reports land and what is in them.
+- [Configuration](Configuration) - tune the behavior, or leave the defaults.
+- [Reading Reports](Reading-Reports) - where reports land and what is in them.
