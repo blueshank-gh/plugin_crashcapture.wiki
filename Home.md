@@ -35,31 +35,31 @@ Reports are saved as Markdown files in a `crashes/` folder at your GMod root. Se
 2. Add `require("crashcapture")` to a server autorun script.
 
 That's it, once loaded, it watches for crashes and freezes on its own.\
-See [Installation](installation) for the other ways of attaching (source plugin, sideloading) and which one to pick.
+See [Installation](Installation) for the other ways of attaching (source plugin, sideloading) and which one to pick.
 
 ## Documentation
 
 ### Getting started
 
-- [Installation](installation) - getting the binaries and loading them.
-- [Configuration](configuration) - every setting, the config file and how values are resolved.
-- [Building](building) - how to build the plugin yourself, matching CI.
+- [Installation](Installation) - getting the binaries and loading them.
+- [Configuration](Configuration) - every setting, the config file and how values are resolved.
+- [Building](Building) - how to build the plugin yourself, matching CI.
 
 ### Usage
 
-- [Lua API](lua-api) - the `crashcapture` table and knowing when it's ready.
-- [Recovery Hooks](recovery-hooks) - reacting to recovered freezes from Lua.
-- [Manual Dump](manual-dump) - forcing a report on demand.
-- [Reading Reports](reading-reports) - what is in a report and where it lands.
+- [Lua API](Lua API) - the `crashcapture` table and knowing when it's ready.
+- [Recovery Hooks](Recovery Hooks) - reacting to recovered freezes from Lua.
+- [Manual Dump](Manual Dump) - forcing a report on demand.
+- [Reading Reports](Reading Reports) - what is in a report and where it lands.
 
 ### Features
 
-- [Lua Profiler](lua-profiler) - per-call profiling from C++, above LuaJIT.
-- [Patcher](patcher) - the engine patch system and every compiled-in fix.
-- [Crash Script Diagnostics](crash-script) - running your own Lua in a fresh state on every crash (`CRASHCAPTURE_SCRIPT` + `mem.*`).
+- [Lua Profiler](Lua Profiler) - per-call profiling from C++, above LuaJIT.
+- [Patcher](Patcher) - the engine patch system and every compiled-in fix.
+- [Crash Script Diagnostics](Crash Script Diagnostics) - running your own Lua in a fresh state on every crash (`CRASHCAPTURE_SCRIPT` + `mem.*`).
 
 ### For module developers
 
-- [Hooking](hooking) - the inline hook library.
-- [Signatures](signatures) - the signature scan and address resolution library.
-- [C API](ccapi) - extending crash capture from your own binary module.
+- [Hooking](Hooking) - the inline hook library.
+- [Signatures](Signatures) - the signature scan and address resolution library.
+- [C API](C API) - extending crash capture from your own binary module.
