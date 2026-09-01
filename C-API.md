@@ -57,7 +57,7 @@ The header marks each one with the threads it is safe on; they are grouped that 
 - `cc->ms_since_pulse(): unsigned long long`
   - Milliseconds since the last heartbeat pulse, `0` if none has happened yet.
   - Build your own liveness logic on this if `is_hung` is too unstable.
-- `cc->config_get(const char* name): const char*`\
+- `cc->config_get(const char* name): const char*`
   - Read-only lookup of launch/runtime settings (`CRASHCAPTURE_*` names, with or without the prefix), `NULL` for unknown keys.
 - `cc->report_dir(): const char*`
   - Report folder as configured (may be relative).
