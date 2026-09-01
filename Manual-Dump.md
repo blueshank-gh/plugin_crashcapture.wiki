@@ -2,7 +2,7 @@ Sometimes you want a report *right now* without waiting for a crash or freeze, f
 An external process can force a capture without touching the game.\
 The report is written just like a freeze report (game-thread stack, Lua traces, modules, diagnostics) and lands in the crash folder with a `dump` type.
 
-Requires `CRASHCAPTURE_MANUAL_DUMP` (on by default), see [Configuration](configuration).
+Requires `CRASHCAPTURE_MANUAL_DUMP` (on by default), see [Configuration](Configuration).
 
 ## Linux
 
@@ -35,4 +35,4 @@ If you require to dump via lua, simply call `crashcapture.dump()`, this will gen
 crashcapture.dump()
 ```
 
-Third-party binary modules can also request dumps through the [C API](ccapi) (`cc->dump(reason)`).
+Third-party binary modules can also request dumps through the [C API](C-API) (`cc->dump(reason)`).
