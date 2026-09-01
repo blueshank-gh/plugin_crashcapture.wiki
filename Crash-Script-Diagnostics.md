@@ -14,45 +14,45 @@ Reads that fail return `nil`.
 
 ## Crash context (`crash` table)
 
-- `crash.kind: string`\
+- `crash.kind: string`
   - What happened, e.g. `unhandled exception`, `hang`, `abort`, `dump`.
 
-- `crash.reason: string`\
+- `crash.reason: string`
   - The one-line summary (same text as the report's **reason**).
 
-- `crash.map: string`\
+- `crash.map: string`
   - The current map name (e.g. `gm_construct`).
   - `nil` if no map was known when the plugin captured it (no heartbeat source or still loading).
 
-- `crash.fault: address`\
+- `crash.fault: address`
   - The faulting data address (e.g. the bad pointer in an access violation).
   - `nil` for freezes and faults with no address.
 
-- `crash.pc: address`\
+- `crash.pc: address`
   - Faulting instruction pointer.
 
-- `crash.sp: address`\
+- `crash.sp: address`
   - Faulting stack pointer.
 
-- `crash.regs: table`\
+- `crash.regs: table`
   - The register file as `address` values (`rax`...`rip` on x64, `eax`...`eip` on x86).
   - Empty if no context was available.
   - Pass any into `mem.*`.
 
-- `crash.uptime: number`\
+- `crash.uptime: number`
   - Milliseconds since the plugin armed.
 
 - `crash.pulse: number`\
   - Milliseconds since the last heartbeat.
   - `nil` if there was never a heartbeat.
 
-- `crash.lua: table[]`\
+- `crash.lua: table[]`
   - The crashing game's Lua state(s), one entry per bound realm.
   - Each entry is `{realm: string, top: number, frames: table[]}`, where every frame is `{level, source, line, name, what, locals}`.
   - `locals` is a `"a=1; self=Entity: 0x..."` summary, present only for Lua frames.
   - `nil` if no realm was readable or the LuaJIT API didn't resolve.
 
-- `crash.stack: table[]`\
+- `crash.stack: table[]`
   - The native call stack from the faulting context, as `{pc: address, sym: string}` entries (outermost frame first).
   - On Linux the first few frames may be the report handler itself (it unwinds from there).
 
