@@ -1,7 +1,7 @@
 Reports are saved as Markdown files in a `crashes/` folder at your GMod root (next to the game's own crash dumps).\
 Each one is named for what happened and when, so they're easy to find and read.
 
-The folder can be moved with `CRASHCAPTURE_DIR` (or a `dir` line in `crashcapture.cfg`). See [Configuration](configuration).
+The folder can be moved with `CRASHCAPTURE_DIR` (or a `dir` line in `crashcapture.cfg`), see [Configuration](Configuration).
 
 > [!WARNING]
 > Do not share crash captures to others unless you have sanitized them, they can contain private/sensitive information about your server!
@@ -17,9 +17,9 @@ Below that you get the captured state at the moment of failure:
 - A **Hang map** section on freezes: the plugin burst-probes the stuck thread a few times and lists the PC sites it kept landing on.
   - Controlled by `CRASHCAPTURE_HANG_MAP`, with `CRASHCAPTURE_HANG_MAP_SAMPLES` and `CRASHCAPTURE_HANG_MAP_INTERVAL_MS` tuning the probe count and interval.
 - A **patches** line in the header showing how many engine fixes were applied versus skipped (e.g. `3 applied, 1 drifted`).
-  - That line tells you whether you are looking at engine behavior or at one of our own patches, see [Patcher](patcher).
-- **Third-party data**: key/value lines registered by other binary modules through the [C API](ccapi).
-- **Diagnostics**: output from a [crash script](crash-script), if `CRASHCAPTURE_SCRIPT` is set, plus hexdumps those scripts requested.
+  - That line tells you whether you are looking at engine behavior or at one of our own patches, see [Patcher](Patcher).
+- **Third-party data**: key/value lines registered by other binary modules through the [C API](C-API).
+- **Diagnostics**: output from a [Crash Script Diagnostics](Crash-Script-Diagnostics), if `CRASHCAPTURE_SCRIPT` is set, plus hexdumps those scripts requested.
 
 When a report is printed to the console as well (short notice plus the file path by default), `CRASHCAPTURE_CONSOLE=1` prints the full report too.
 
