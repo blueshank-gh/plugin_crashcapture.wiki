@@ -4,6 +4,8 @@
   </picture>
 </div>
 
+---
+
 The sole goal of the project is to report, mitigate and recover severe crashes/hangs.\
 This is targeting baseline garry's mod, not custom implementations/overrides to the game.\
 However this can work on heavily modified versions of the game.
