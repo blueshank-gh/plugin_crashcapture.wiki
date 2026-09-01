@@ -120,7 +120,7 @@ The `void* user` you pass to `add_section` is round-tripped back to your callbac
 ## Example
 
 A minimal third-party binary module: discovery + retry, a report section with fresh data captured at crash time, and key/value data.\
-Build it like any GMod binary module (see [Building](building)) and `require` it after `require("crashcapture")`; call `MyThing_Tick()` from your own timer or hook so it runs on the game thread.
+Build it like any GMod binary module (see [Building](Building)) and `require` it after `require("crashcapture")`; call `MyThing_Tick()` from your own timer or hook so it runs on the game thread.
 
 ```c
 #include "crashcapture_api.h"
