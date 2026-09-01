@@ -16,7 +16,7 @@
 
 - [[Lua Profiler|lua-profiler]]
 - [[Patcher|patcher]]
-- [[Crash Script Diagnostics|crash-script]]
+- [[Crash Script Diagnostics|Crash-Script-Diagnostics]]
 
 **For module developers**
 
