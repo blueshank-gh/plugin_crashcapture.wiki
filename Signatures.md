@@ -117,4 +117,4 @@ if (!addr) {
 }
 ```
 
-A `0` return always means "not found in this build", never an error to crash over: callers check and degrade, which is exactly how the [patcher](patcher) skips drifted fixes.
+A `0` return always means "not found in this build", never an error to crash over: callers check and degrade, which is exactly how the [patcher](Patcher) skips drifted fixes.
