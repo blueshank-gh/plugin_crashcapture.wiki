@@ -1,5 +1,3 @@
-# Configuration
-
 It works out of the box, but you can tweak its behavior with these environment variables, process arguments, or a [configuration file](#configuration-file).\
 The defaults are sensible, so you only need these if you want to change something.
 
