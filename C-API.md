@@ -1,5 +1,3 @@
-# C API
-
 Crash capture exposes a public C interface so other binary modules can integrate with it:\
 add your own report sections, share key/value data, query liveness, and request dumps.\
 Everything lives in [include/crashcapture_api.h](https://github.com/blueshank-gh/plugin_crashcapture/blob/master/include/crashcapture_api.h), a single header with no dependencies.
