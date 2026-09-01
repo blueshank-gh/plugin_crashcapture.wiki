@@ -47,19 +47,19 @@ See [Installation](Installation) for the other ways of attaching (source plugin,
 
 ### Usage
 
-- [Lua API](Lua API) - the `crashcapture` table and knowing when it's ready.
-- [Recovery Hooks](Recovery Hooks) - reacting to recovered freezes from Lua.
-- [Manual Dump](Manual Dump) - forcing a report on demand.
-- [Reading Reports](Reading Reports) - what is in a report and where it lands.
+- [Lua API](Lua-API) - the `crashcapture` table and knowing when it's ready.
+- [Recovery Hooks](Recovery-Hooks) - reacting to recovered freezes from Lua.
+- [Manual Dump](Manual-Dump) - forcing a report on demand.
+- [Reading Reports](Reading-Reports) - what is in a report and where it lands.
 
 ### Features
 
-- [Lua Profiler](Lua Profiler) - per-call profiling from C++, above LuaJIT.
+- [Lua Profiler](Lua-Profiler) - per-call profiling from C++, above LuaJIT.
 - [Patcher](Patcher) - the engine patch system and every compiled-in fix.
-- [Crash Script Diagnostics](Crash Script Diagnostics) - running your own Lua in a fresh state on every crash (`CRASHCAPTURE_SCRIPT` + `mem.*`).
+- [Crash Script Diagnostics](Crash-Script-Diagnostics) - running your own Lua in a fresh state on every crash (`CRASHCAPTURE_SCRIPT` + `mem.*`).
 
 ### For module developers
 
 - [Hooking](Hooking) - the inline hook library.
 - [Signatures](Signatures) - the signature scan and address resolution library.
-- [C API](C API) - extending crash capture from your own binary module.
+- [C API](C-API) - extending crash capture from your own binary module.
