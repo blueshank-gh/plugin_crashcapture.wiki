@@ -9,7 +9,7 @@ They only exist in server builds, never the client.
 
 > [!TIP]
 > Every crash report's header shows how many fixes were applied versus skipped (e.g. `3 applied, 1 drifted`), so you always know what's actually running.
-> See [Reading Reports](reading-reports).
+> See [Reading Reports](Reading-Reports).
 
 ## Controlling patches from Lua
 
@@ -35,7 +35,7 @@ Your choice is saved to `crashes/patches.txt` and remembered on the next start.\
 
 ## How a patch is applied
 
-Each patch targets one code site, resolved symbol-first with an IDA-style signature fallback (see [Signatures](signatures)). Before anything is written:
+Each patch targets one code site, resolved symbol-first with an IDA-style signature fallback (see [Signatures](Signatures)). Before anything is written:
 
 1. The site is located (by symbol if the build has one, otherwise by scanning for the expected bytes).
 2. The bytes at the site are verified against the expected pattern.
@@ -62,7 +62,7 @@ Patches are compiled in as a `CCPatch` table, following fields:
 - `upstream` - tracking note for when the bug gets fixed upstream.
 - `note` - one-line description of what the fix does.
 - `kind` - `CC_PATCH_BYTES` (replace bytes in place), `CC_PATCH_DATA`, `CC_PATCH_DETOUR` (redirect to a C++ handler, keeping the original reachable through a trampoline), or `CC_PATCH_VFUNC`.
-- `site` - a [signature target](signatures): module, symbol (tried first), IDA pattern fallback, and resolve steps.
+- `site` - a [signature target](Signatures): module, symbol (tried first), IDA pattern fallback, and resolve steps.
 - `offset` - the patched window is `site + offset`.
 - `expect` / `mask` / `bytes` / `len` - up to 24 bytes: what must be there (`expect`, `mask` marks which positions must match), and what replaces it.
 - `detour` / `trampoline` - for `CC_PATCH_DETOUR`: the C++ handler and the out-pointer receiving the original address.
