@@ -1,5 +1,3 @@
-# Building
-
 The repository ships no build scripts.\
 What it ships is a [premake5.lua](https://github.com/blueshank-gh/plugin_crashcapture/blob/master/premake5.lua) that generates the projects, and CI runs the exact steps below in the [build workflows](https://github.com/blueshank-gh/plugin_crashcapture/tree/master/.github/workflows).\
 Building manually is therefore the same as what CI does.
