@@ -21,7 +21,7 @@ crashcapture.patch("gm.phys.contact_stale_core") -- re-enable it
 
 - `crashcapture.set(key, value)`
   - Change a setting at runtime.
-  - Keys mirror the [settings](configuration), lower-cased and without the `CRASHCAPTURE_` prefix.
+  - Keys mirror the [settings](Configuration), lower-cased and without the `CRASHCAPTURE_` prefix.
   - Booleans and numbers are both accepted where the setting is numeric.
 - `crashcapture.get(key)`
   - Read the current value of a setting.
@@ -32,26 +32,26 @@ crashcapture.patch("gm.phys.contact_stale_core") -- re-enable it
   - Collected while `frame_profile` is on.
 - `crashcapture.dump()`
   - Write a report right now, in-place of where this was called from.
-  - See [Manual Dump](manual-dump).
+  - See [Manual Dump](Manual-Dump).
 - `crashcapture.profile([limit])`
   - Lua call profiler results, sorted by self time.
-  - See [Lua Profiler](lua-profiler).
+  - See [Lua Profiler](Lua-Profiler).
 - `crashcapture.profile_reset()`
   - Zero the profiler counters and start a fresh window.
 - `crashcapture.patches()`
   - List the compiled-in engine patches and their state.
-  - See [Patcher](patcher).
+  - See [Patcher](Patcher).
 - `crashcapture.patch(id [, enabled])`
   - Enable or disable one patch by id, or re-enable it when called without `enabled`.
   - Returns `ok`, `status`, `saved`.
-  - See [Patcher](patcher).
+  - See [Patcher](Patcher).
 - `crashcapture.phys_pause(pause)`
   - Linux-only diagnostic to pause/resume physics, returns `applied, state`.
   - **Deprecated** due to the existing `physenv.SetPhysicsPaused( boolean pause )`.
 
 ## Settings keys
 
-Keys mirror the [settings](configuration), lower-cased and without the `CRASHCAPTURE_` prefix: `timeout`, `hang_kill`, `max_age_days`, `loopbreak`, `phys_resume`, `phys_recover`, `phys_pin`, `phys_hook_ms`, `phys_resolve_delay`, `debug`, `engine_error`, `frame_profile`, `profile`, `profile_window`, `report_debounce`, `hang_map`, `hang_map_samples`, `hang_map_interval_ms`, `firstchance`, `window_watchdog`, `lua_heartbeat`, `manual_dump`, `symbols`, and `disable`.
+Keys mirror the [settings](Configuration), lower-cased and without the `CRASHCAPTURE_` prefix: `timeout`, `hang_kill`, `max_age_days`, `loopbreak`, `phys_resume`, `phys_recover`, `phys_pin`, `phys_hook_ms`, `phys_resolve_delay`, `debug`, `engine_error`, `frame_profile`, `profile`, `profile_window`, `report_debounce`, `hang_map`, `hang_map_samples`, `hang_map_interval_ms`, `firstchance`, `window_watchdog`, `lua_heartbeat`, `manual_dump`, `symbols`, and `disable`.
 
 `dir`, `script`, `memapi` and `phys_hook` are launch-config only: `get` reads them, `set` is refused (they're decided before Lua exists, and `memapi` would be a way to grant itself the unsafe `mem.*` API).\
 `console` is not exposed to Lua at all.
