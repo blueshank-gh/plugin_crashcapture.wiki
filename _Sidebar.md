@@ -1,25 +1,25 @@
 **Getting started**
 
 - [[Home]]
-- [[Installation|installation]]
-- [[Configuration|configuration]]
-- [[Building|building]]
+- [[Installation]]
+- [[Configuration]]
+- [[Building]]
 
 **Usage**
 
-- [[Lua API|lua-api]]
-- [[Recovery Hooks|recovery-hooks]]
-- [[Manual Dump|manual-dump]]
-- [[Reading Reports|reading-reports]]
+- [[Lua API]]
+- [[Recovery Hooks]]
+- [[Manual Dump]]
+- [[Reading Reports]]
 
 **Features**
 
-- [[Lua Profiler|lua-profiler]]
-- [[Patcher|patcher]]
-- [[Crash Script Diagnostics|Crash-Script-Diagnostics]]
+- [[Lua Profiler]]
+- [[Patcher]]
+- [[Crash Script Diagnostics]]
 
 **For module developers**
 
-- [[Hooking|hooking]]
-- [[Signatures|signatures]]
+- [[Hooking]]
+- [[Signatures]]
 - [[C API]]
