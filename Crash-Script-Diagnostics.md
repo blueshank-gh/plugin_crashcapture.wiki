@@ -1,5 +1,3 @@
-# Crash Script Diagnostics
-
 Point `CRASHCAPTURE_SCRIPT` at a `.lua` file and it runs on every crash/hang in a **brand-new, throwaway LuaJIT state**, never the game's, which is unreliable mid-crash.\
 Its `print()` output goes into the report's **Diagnostics** section.\
 The whole thing is fault-isolated, so a mistake in the script just loses that section.\
