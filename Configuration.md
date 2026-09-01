@@ -19,21 +19,21 @@ The defaults are sensible, so you only need these if you want to change somethin
 | `CRASHCAPTURE_HANG_MAP_INTERVAL_MS` | `10` | Milliseconds between hang-map probes. Clamped to `1..5000`. |
 | `CRASHCAPTURE_ENGINE_ERROR` | `1` | Capture engine-side fatal errors (`Sys_Error` and friends) instead of letting them exit silently. |
 | `CRASHCAPTURE_FRAME_PROFILE` | `1` | Collect per-frame timing metrics (what `crashcapture.frametime()` returns). On Linux this also times the server physics tick (`PhysFrame`). |
-| `CRASHCAPTURE_PROFILE` | `0` | Arm the Lua call profiler. See [Lua Profiler](lua-profiler). |
+| `CRASHCAPTURE_PROFILE` | `0` | Arm the Lua call profiler. See [Lua Profiler](Lua-Profiler). |
 | `CRASHCAPTURE_PROFILE_WINDOW` | `300` | Seconds before the profiler retires the current window and starts a fresh one, so it can be left armed indefinitely, `0` never rotates. |
 | `CRASHCAPTURE_DEBUG` | `0` | Verbose internal tracing. Noisy, for troubleshooting the plugin itself. |
 | `CRASHCAPTURE_MEMAPI` | `0` | Expose the `mem.*` API to Lua. Unsafe, see the warning below. |
-| `CRASHCAPTURE_PATCHES` | `1` | Master switch for the compiled-in engine patches. See [Patcher](patcher). |
+| `CRASHCAPTURE_PATCHES` | `1` | Master switch for the compiled-in engine patches. See [Patcher](Patcher). |
 | `CRASHCAPTURE_WINDOW_WATCHDOG` | `1` | On Windows clients with no other heartbeat, detect a frozen game by watching its window. |
 | `CRASHCAPTURE_LUA_HEARTBEAT` | `1` | Use a lightweight in-game timer as the freeze heartbeat. |
-| `CRASHCAPTURE_MANUAL_DUMP` | `1` | Let an external process force a report on demand. See [Manual Dump](manual-dump). |
+| `CRASHCAPTURE_MANUAL_DUMP` | `1` | Let an external process force a report on demand. See [Manual Dump](Manual-Dump). |
 | `CRASHCAPTURE_FIRSTCHANCE` | auto | Windows: also catch certain early/internal errors. Auto-managed; usually leave alone. |
 | `CRASHCAPTURE_CONSOLE` | `0` | Print the full report to the console too. Off by default, only a short notice and the file path are printed. |
 | `CRASHCAPTURE_SYMBOLS` | `1` | Add function names and source lines to reports when debug info is available. No effect when it isn't. |
 | `CRASHCAPTURE_DISABLE` | `0` | Set to `1` to make the plugin do nothing at all. Handy for ruling it out when troubleshooting. |
 | `CRASHCAPTURE_DIR` | `crashes` | Folder to write reports into (relative to the GMod root). |
 | `CRASHCAPTURE_MAX_AGE_DAYS` | `14` | At startup, delete reports in the crash folder older than this many days, so they don't pile up. `0` keeps them forever. |
-| `CRASHCAPTURE_SCRIPT` | _(none)_ | Path to a Lua script run in a fresh, isolated state on each crash for live memory diagnostics. See [Crash Script Diagnostics](crash-script). Off when unset. |
+| `CRASHCAPTURE_SCRIPT` | _(none)_ | Path to a Lua script run in a fresh, isolated state on each crash for live memory diagnostics. See [Crash Script Diagnostics](Crash-Script-Diagnostics). Off when unset. |
 
 > [!WARNING]
 > We recommend not having `CRASHCAPTURE_MEMAPI` enabled, as this exposes the same API layer of `mem.*` to one or multiple lua_State's.\
@@ -47,7 +47,7 @@ Settings are resolved in this order:
 1. Environment variables, if set.
 2. Process arguments (`-CRASHCAPTURE_TIMEOUT 30`, and so on).
 3. `crashcapture.cfg` in the crash folder.
-4. Runtime `crashcapture.set()` from Lua, which always wins once a realm is up, see [Lua API](lua-api).
+4. Runtime `crashcapture.set()` from Lua, which always wins once a realm is up, see [Lua API](Lua-API).
 
 Each line is a `key = value` pair using the setting names above, with or without the `CRASHCAPTURE_` prefix (case-insensitive).\
 Lines starting with `#` or `//` are comments, inline comments must be preceded by whitespace.\
@@ -68,4 +68,4 @@ All settings work here, including the launch-only ones (`dir`, `script`, `memapi
 ## Runtime settings from Lua
 
 Once a realm is up, most settings can be read and changed from Lua through the `crashcapture` table.\
-See [Lua API](lua-api) for the full list of keys and the launch-only exceptions.
+See [Lua API](Lua-API) for the full list of keys and the launch-only exceptions.
