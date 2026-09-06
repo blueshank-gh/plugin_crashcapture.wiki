@@ -8,6 +8,7 @@
 **Usage**
 
 - [[Lua API]]
+- [[Console Commands]]
 - [[Recovery Hooks]]
 - [[Manual Dump]]
 - [[Reading Reports]]
