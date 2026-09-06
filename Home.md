@@ -48,7 +48,7 @@ See [Installation](Installation) for the other ways of attaching (source plugin,
 ### Usage
 
 - [Lua API](Lua-API) - the `crashcapture` table and knowing when it's ready.
-- [Lua API](Console-Commands) - console commands for interacting with crash capture.
+- [Console Commands](Console-Commands) - console commands for interacting with crash capture.
 - [Recovery Hooks](Recovery-Hooks) - reacting to recovered freezes from Lua.
 - [Manual Dump](Manual-Dump) - forcing a report on demand.
 - [Reading Reports](Reading-Reports) - what is in a report and where it lands.
