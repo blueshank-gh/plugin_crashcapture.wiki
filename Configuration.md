@@ -24,6 +24,7 @@ The defaults are sensible, so you only need these if you want to change somethin
 | `CRASHCAPTURE_DEBUG` | `0` | Verbose internal tracing. Noisy, for troubleshooting the plugin itself. |
 | `CRASHCAPTURE_MEMAPI` | `0` | Expose the `mem.*` API to Lua. Unsafe, see the warning below. |
 | `CRASHCAPTURE_PATCHES` | `1` | Master switch for the compiled-in engine patches. See [Patcher](Patcher). |
+| `CRASHCAPTURE_CLIENT_LUA` | `0` | Client preload/sideload only, installs the `crashcapture` Lua API and the heartbeat timer into the client realm. |
 | `CRASHCAPTURE_WINDOW_WATCHDOG` | `1` | On Windows clients with no other heartbeat, detect a frozen game by watching its window. |
 | `CRASHCAPTURE_LUA_HEARTBEAT` | `1` | Use a lightweight in-game timer as the freeze heartbeat. |
 | `CRASHCAPTURE_MANUAL_DUMP` | `1` | Let an external process force a report on demand. See [Manual Dump](Manual-Dump). |
