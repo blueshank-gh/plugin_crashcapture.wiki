@@ -42,6 +42,24 @@ hook.Add("crashcapture.physresolve", "remove_offenders", function(info)
         end
     end
 end)
+
+local function printMessage( message )
+    PrintMessage( HUD_PRINTCENTER, message )
+    PrintMessage( HUD_PRINTTALK, message )
+end
+
+hook.Add("crashcapture.physresume", "restart_server", function()
+    printMessage("Physics failed, server needs to reboot!")
+
+    local timerTime = 10
+    timer.Create("RebootTimer", 1, timerTime, function()
+        printMessage("Rebooting server in " .. timerTime .. " seconds...")
+        timerTime = timerTime - 1
+        if timerTime <= 0 then
+            engine.CloseServer()
+        end
+    end)
+end)
 ```
 
 ## About physresolve
