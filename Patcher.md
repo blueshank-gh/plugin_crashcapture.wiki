@@ -61,7 +61,7 @@ Patches are compiled in as a `CCPatch` table, following fields:
 - `id` - stable, namespaced id used by `crashcapture.patch()`, e.g. `"gm.phys.mindist_null_edge"`.
 - `upstream` - tracking note for when the bug gets fixed upstream.
 - `note` - one-line description of what the fix does.
-- `kind` - `CC_PATCH_BYTES` (replace bytes in place), `CC_PATCH_DATA`, `CC_PATCH_DETOUR` (redirect to a C++ handler, keeping the original reachable through a trampoline), or `CC_PATCH_VFUNC`.
+- `kind` - `CC_PATCH_BYTES` (replace bytes in place), `CC_PATCH_DATA`, `CC_PATCH_DETOUR` (redirect to a C++ handler, keeping the original reachable through a trampoline), `CC_PATCH_VFUNC`, or `CC_PATCH_CALL`.
 - `site` - a [signature target](Signatures): module, symbol (tried first), IDA pattern fallback, and resolve steps.
 - `offset` - the patched window is `site + offset`.
 - `expect` / `mask` / `bytes` / `len` - up to 24 bytes: what must be there (`expect`, `mask` marks which positions must match), and what replaces it.
@@ -136,5 +136,6 @@ These fixes are compiled in and applied automatically. The list below is the cur
 | `gm.phys.coc_absent_bail` | on | x86, x64 | `ctrl_remove_absent` controller removal returns when the controller is absent from the sim unit's list instead of reading before the list array. |
 | `gm.phys.vhash_store_remove_bound` | opt-in | x86 | Bounds `IVP_VHash_Store::remove_elem`: its find loop has no null-slot break, so an absent key walks off the array. |
 | `gm.phys.friction_hash_init_size` | on | x86 | Creates the per-core friction hash with 16 initial slots instead of 2, cutting rehash+re-add churn as contacts accumulate. |
+| `gm.phys.mindist_dispatch_guard` | on | x86 | Stops a crash when the physics scheduler dispatches a time-event whose object was freed and recycled. |
 
 When an engine update changes the code a fix is tied to, you'll get a notice in the console, and every crash report shows the applied/skipped counts so you always know what's actually running.
