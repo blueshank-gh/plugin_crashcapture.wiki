@@ -16,6 +16,7 @@ Below that you get the captured state at the moment of failure:
 - The loaded modules.
 - A **Hang map** section on freezes: the plugin burst-probes the stuck thread a few times and lists the PC sites it kept landing on.
   - Controlled by `CRASHCAPTURE_HANG_MAP`, with `CRASHCAPTURE_HANG_MAP_SAMPLES` and `CRASHCAPTURE_HANG_MAP_INTERVAL_MS` tuning the probe count and interval.
+- A **Threads** section listing every thread in the process with its registers and call stack, marked for the game thread and the thread that wrote the report.
 - A **patches** line in the header showing how many engine fixes were applied versus skipped (e.g. `3 applied, 1 drifted`).
   - That line tells you whether you are looking at engine behavior or at one of our own patches, see [Patcher](Patcher).
 - **Third-party data**: key/value lines registered by other binary modules through the [C API](C-API).

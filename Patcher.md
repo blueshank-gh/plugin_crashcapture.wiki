@@ -121,6 +121,7 @@ These fixes are compiled in and applied automatically. The list below is the cur
 | `gm.phys.contact_stale_core` | on | x86, x64 | Stops a crash when physics objects are destroyed while still in use (skips `reset_freeze_check_values` when `core->environment` is null during teardown). |
 | `gm.phys.mindist_null_edge` | on | x86, x64 | Stops a crash when a physics contact record points at removed geometry or a NaN-position object. |
 | `gm.phys.mindist_stale_ff` | on | x86, x64 | Stops a crash when a retained mindist references a stale or NaN-position object (`p_minimize_FF`). |
+| `gm.phys.mindist_event_illegal` | on | x86, x64 | Stops the fatal `IVP Failed at ivp_mindist_event.cxx 1258`: the event dispatch reached a mindist sort pair that has no solver entry, so the event is left unscheduled for the next recalc instead of killing the server. |
 | `gm.phys.friction_stale_mindist` | on | x86, x64 | Stops a crash when managed friction is generated from a stale or NaN-position object. |
 | `gm.phys.oo_collision_hash_index` | on | x86, x64 | Stops a crash from a sign-extension bug reading the collision-hash slot index (`movsx` -> `movzx`; an index >= `0x8000` went negative). |
 | `gm.phys.oo_collision_hash_swap` | on | x86, x64 | Second `movsx` -> `movzx` site on the collision-hash swap-path probe. |

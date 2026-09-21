@@ -17,6 +17,7 @@ The defaults are sensible, so you only need these if you want to change somethin
 | `CRASHCAPTURE_HANG_MAP` | `1` | When a hang is detected, burst-probe the stuck thread a few times and include a `Hang map` report section showing the PC sites it kept landing on. |
 | `CRASHCAPTURE_HANG_MAP_SAMPLES` | `16` | How many probes the hang map takes. Clamped to `1..64`. |
 | `CRASHCAPTURE_HANG_MAP_INTERVAL_MS` | `10` | Milliseconds between hang-map probes. Clamped to `1..5000`. |
+| `CRASHCAPTURE_THREADS` | `1` | Include a `Threads` report section listing every thread with its registers, call stack and (Linux) kernel wait state, to help diagnose deadlocks and cross-thread stalls. |
 | `CRASHCAPTURE_ENGINE_ERROR` | `1` | Capture engine-side fatal errors (`Sys_Error` and friends) instead of letting them exit silently. |
 | `CRASHCAPTURE_FRAME_PROFILE` | `1` | Collect per-frame timing metrics (what `crashcapture.frametime()` returns). On Linux this also times the server physics tick (`PhysFrame`). |
 | `CRASHCAPTURE_PROFILE` | `0` | Arm the Lua call profiler. See [Lua Profiler](Lua-Profiler). |
