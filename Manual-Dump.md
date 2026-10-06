@@ -36,3 +36,14 @@ crashcapture.dump()
 ```
 
 Third-party binary modules can also request dumps through the [C API](C-API) (`cc->dump(reason)`).
+
+## Forcing the server to close
+
+`crashcapture.kill([reason])` terminates the server process immediately, without writing a report:
+
+```lua
+crashcapture.dump() -- optional: capture one last report first
+crashcapture.kill()
+```
+
+The optional `reason` is written to the console and the open log before the process exits, the exit code is `0xDEAD` on Windows and `0xDE` on Linux (the same as the `hang_kill` watchdog path).

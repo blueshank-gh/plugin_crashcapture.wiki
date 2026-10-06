@@ -12,6 +12,7 @@ crashcapture.profile_reset() -- zero the counters, start a fresh window
 crashcapture.patches() -- list the compiled-in engine patches and their state
 crashcapture.patch("gm.phys.contact_stale_core", false) -- disable one
 crashcapture.patch("gm.phys.contact_stale_core") -- re-enable it
+crashcapture.kill() -- force the server to close right now (no report)
 ```
 
 > In plugin mode the Lua table appears a little after the realm comes up (it's attached on the next game frame, not synchronously like `require`).
@@ -32,6 +33,10 @@ crashcapture.patch("gm.phys.contact_stale_core") -- re-enable it
   - Collected while `frame_profile` is on.
 - `crashcapture.dump()`
   - Write a report right now, in-place of where this was called from.
+  - See [Manual Dump](Manual-Dump).
+- `crashcapture.kill([reason])`
+  - Terminate the server process immediately.
+  - Does not write a report, use `dump()` first if you want one.
   - See [Manual Dump](Manual-Dump).
 - `crashcapture.profile([limit])`
   - Lua call profiler results, sorted by self time.
