@@ -137,5 +137,7 @@ These fixes are compiled in and applied automatically. The list below is the cur
 | `gm.phys.vhash_store_remove_bound` | opt-in | x86 | Bounds `IVP_VHash_Store::remove_elem`: its find loop has no null-slot break, so an absent key walks off the array. |
 | `gm.phys.friction_hash_init_size` | on | x86 | Creates the per-core friction hash with 16 initial slots instead of 2, cutting rehash+re-add churn as contacts accumulate. |
 | `gm.phys.mindist_dispatch_guard` | on | x86 | Stops a crash when the physics scheduler dispatches a time-event whose object was freed and recycled. |
+| `gm.phys.hull_reset_guard` | on | x86 | Stops a crash when a physics object freezes and resets its hull manager's times while the hull list holds a freed object (skips `IVP_Hull_Manager::reset_times` when the list is stale). |
+| `gm.phys.hull_delete_guard` | on | x86 | Stops a crash in `IVP_Hull_Manager::delete_hull_manager` when a hull-manager slot points at a freed object: the stale slot is unlinked by index instead of calling its vtable. Covers the level-shutdown and deferred-entity-delete teardown crashes that are not recoverable otherwise. |
 
 When an engine update changes the code a fix is tied to, you'll get a notice in the console, and every crash report shows the applied/skipped counts so you always know what's actually running.
