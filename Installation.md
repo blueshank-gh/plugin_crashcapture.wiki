@@ -24,14 +24,14 @@ For crashes that happen very early, during game startup, a binary module loaded 
 
 ## Sideloading (client)
 
-On the client, sideload by mimic'ing `version.dll`: rename the client binary to `version.dll` and place it near the game executable, **not near the launcher**.\
+On the client, sideload by mimic'ing a system DLL the game loads: rename the client binary to `version.dll`, `winmm.dll`, `winhttp.dll` or `wininet.dll` and place it next to the game executable, **not near the launcher**. Use one at a time.\
 The client binary can also be loaded as a binary module from Lua.
 
 ## Which method to pick
 
 - **Server, normal use**: binary module via `require`.
 - **Server, early crashes during startup**: source plugin.
-- **Client, early crashes during startup**: sideload via `version.dll` mimic.
+- **Client, early crashes during startup**: sideload via one of the mimic DLL names.
 
 All methods are fine to use, and the plugin behaves the same once it is up.\
 One difference worth knowing: as a binary module the `crashcapture` Lua table is installed synchronously with `require`, in plugin or sideload mode it appears a little later.\
