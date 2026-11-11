@@ -40,7 +40,7 @@ Resolve steps follow that reference:
 - `Sig::` step `CC_STEP_ADD`
   - `cur += a`.
 
-These appear as entries in a target's `steps[]` array, which is `CC_STEP_END`-terminated and at most 4 steps long.\
+These appear as `CC_STEP(...)` entries in a `CC_SIG` or `CC_SYM` call, `CC_END` terminates the list and it is at most 4 steps long.\
 Available ops:
 
 | op | meaning |
@@ -69,7 +69,7 @@ For targets with no clean signature, the anchor helpers find code by the string 
 ## The registry
 
 For anything used more than once, register targets once and resolve them all in one pass.\
-A `CCTarget` tries the symbol first (when the binary exports it), and falls back to the signature, the resolve steps are then applied to the signature hit.
+`symbol` remains in the struct for compatibility and for `CC_SYM`, the built-in targets use `CC_SIG` and resolve by signature only.
 
 Lifecycle:
 
@@ -78,7 +78,7 @@ Lifecycle:
 - `Sig::Init(): void`
   - resolve and cache every registered target.
 - `Sig::Get(const char* key): uintptr_t`
-  - cached address by key, or `0`; resolves on demand if not cached.
+  - cached address by key, or `0`, resolves on demand if not cached.
 - `Sig::Resolve(const CCTarget* t): uintptr_t`
   - resolve one target directly, no cache.
 
@@ -86,22 +86,33 @@ Lifecycle:
 struct CCTarget {
     const char* key;     // stable id
     const char* module;  // basename: "server", "vphysics"
-    const char* symbol;  // tried first, or NULL
-    const char* sig;     // IDA pattern fallback, or NULL
-    CCResolveStep steps[4]; // applied to the sig hit; END-terminated
+    const char* symbol;  // optional symbol, used by CC_SYM
+    const char* sig;     // optional IDA pattern, used by CC_SIG
+    CCResolveStep steps[4]; // applied to the resolved hit, END-terminated
 };
 ```
 
-Example, declaring the two common shapes:
+Targets are authored through the initializer macros:
+
+| macro | expands to | use |
+|---|---|---|
+| `CC_SIG(key, module, pattern, ...)` | `{ key, module, NULL, pattern, { ... } }` | signature target |
+| `CC_SYM(key, module, symbol, ...)` | `{ key, module, symbol, NULL, { ... } }` | symbol target |
+| `CC_STEP(op, a, b)` | `{ op, a, b }` | one resolve step |
+| `CC_END` | `{ CC_STEP_END, 0, 0 }` | terminates the step list |
+
+`CC_SIG` is the normal form: `symbol` is `NULL`, so resolution is signature-only.\
+`CC_SYM` is the escape hatch for a target with no usable signature, `Sig::Resolve` still tries the symbol first, so it fails once the symbol is stripped.
+
+Example, declaring the common shapes:
 
 ```c
 #include "tools/cc_signature.h"
 
 static const CrashCapture::CCTarget my_targets[] = {
-    // resolves straight to the symbol
-    {"my_func", "server", "_ZSomeSymbol", NULL, {{CC_STEP_END, 0, 0}}},
-    // finds the sig, then follows the operand to the real address
-    {"my_data", "vphysics", NULL, "80 3D ?? ?? ?? ?? 00", {{CC_STEP_ABS32, 2, 0}, {CC_STEP_END, 0, 0}}},
+    CC_SIG("my_func", "server", "55 48 89 E5 41 57", CC_END),
+    CC_SIG("my_data", "vphysics", "80 3D ?? ?? ?? ?? 00", CC_STEP(CC_STEP_ABS32, 2, 0), CC_END),
+    CC_SYM("my_symbol", "server", "_ZSomeSymbol", CC_END),
 };
 ```
 
